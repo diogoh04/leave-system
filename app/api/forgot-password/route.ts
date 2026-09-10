@@ -15,8 +15,13 @@ export async function POST(req: Request) {
     return Response.json({ error: "Email obrigatório" }, { status: 400 })
   }
 
+  const cleanEmail = String(email).trim()
+
   try {
-    const user = await prisma.user.findUnique({ where: { email } })
+    // Busca sem diferenciar maiúsculas/minúsculas (o cadastro tem emails com casing variado).
+    const user = await prisma.user.findFirst({
+      where: { email: { equals: cleanEmail, mode: "insensitive" } },
+    })
 
     // Sempre responde igual, exista ou não o usuário (evita enumerar emails).
     if (!user) {
