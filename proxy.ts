@@ -6,7 +6,9 @@ export default function proxy(req: NextRequest) {
   
 const pathname = req.nextUrl.pathname
   if (pathname.startsWith("/api/login") ||
-      pathname.startsWith("/api/signup")) {
+      pathname.startsWith("/api/signup") ||
+      pathname.startsWith("/api/forgot-password") ||
+      pathname.startsWith("/api/reset-password")) {
   return NextResponse.next()
 }
 

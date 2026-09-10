@@ -95,8 +95,14 @@ export default function LoginPage() {
             placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            style={{ ...input, marginBottom: 20 }}
+            style={{ ...input, marginBottom: 10 }}
           />
+
+          <div style={{ textAlign: "right", marginBottom: 20 }}>
+            <a href="/forgot-password" style={{ fontSize: 12, color: colors.blue, fontWeight: 600, textDecoration: "none" }}>
+              Forgot password?
+            </a>
+          </div>
 
           <button type="submit" disabled={loading} style={{ ...buttonStyle("primary"), width: "100%", opacity: loading ? 0.7 : 1 }}>
             {loading ? "Entering..." : "Enter"}
